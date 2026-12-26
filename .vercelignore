@@ -1,0 +1,5 @@
+# Only ship the read-only demo. Remove when deploying the full application.
+/*
+!/vercel.json
+!/demo-ttm/
+!/demo-ttm/**
