@@ -1,4 +1,4 @@
-# CargaFlow — TMS de carga terrestre con IA
+# TTM PRO — TMS de carga terrestre con IA
 
 Plataforma SaaS (multi-empresa) para transportadoras de carga: **órdenes de servicio con asistente IA → consecución y despacho → monitoreo en ruta → cumplidos y evidencias → facturación sin glosas → portal del cliente en tiempo real**.
 
@@ -6,11 +6,10 @@ Plataforma SaaS (multi-empresa) para transportadoras de carga: **órdenes de ser
 
 ## Arranque rápido (5 minutos)
 
-Requisitos: Node.js 20+ (probado con 22).
+Usa Node.js 22 o 24. Para una demo local, empieza en una carpeta nueva sin .env ni bases de datos previas.
 
 ```bash
-npm install
-cp .env.example .env          # ya trae valores de desarrollo
+npm ci
 npm run setup                 # crea la base SQLite (data/) y carga datos demo
 npm run dev                   # http://localhost:3000
 ```
@@ -25,7 +24,7 @@ Cuentas demo (clave `demo1234`; en el login hay botones de acceso rápido):
 | Facturación | facturacion@demo.co | Bandeja de facturación, cartera |
 | Cliente (portal) | cliente@alimentosdelvalle.co | Solo sus envíos, evidencias, facturas; solicita servicios con IA |
 
-`npm run db:reset` deja la demo como nueva antes de cada reunión.
+La preparación crea una clave local aleatoria y habilita la demo solo si falta .env. Si ya hay empresas, la carga de ejemplo conserva los datos. No ejecutes setup contra una base de producción.
 
 ### Activar la IA completa (Claude)
 Sin API key, el asistente funciona con un **extractor local** (texto libre, correos, WhatsApp y listados CSV). Para leer **PDF e imágenes** (órdenes de compra escaneadas, fotos de listados) y la **auditoría documental**, agrega en `.env`:
@@ -51,22 +50,26 @@ Por defecto los envíos a clientes quedan registrados como `SIMULADO` en *Notifi
 |---|---|
 | `npm run dev` / `build` / `start` | Desarrollo / compilación / producción |
 | `npm run setup` | Crea esquema + datos demo |
-| `npm run db:reset` | Borra y recrea la base demo |
+| `npm run db:push` | Compara y aplica el esquema. Revisa antes de aceptar cambios |
 | `npm run db:generate` | Genera migraciones SQL (drizzle-kit) |
 | `npm test` | Pruebas de reglas de negocio y extractor IA |
 | `npm run typecheck` | Verificación de tipos |
 
-## Despliegue
-- **Docker**: `docker build -t cargaflow . && docker run -p 3000:3000 -v cargaflow-data:/app/data -v cargaflow-files:/app/storage --env-file .env cargaflow`
-- Cualquier VPS / Railway / Render / Fly.io con volumen persistente. Para Vercel (serverless) primero migra a PostgreSQL + almacenamiento S3 (ver `docs/ARCHITECTURE.md`).
-- En producción: cambia `AUTH_SECRET`, `INBOUND_API_KEY` y `WEBHOOK_SIGNING_SECRET`; sirve detrás de HTTPS.
+## Uso operativo
 
-Arquitectura, modelo de datos, endpoints, máquina de estados, lógica de IA y hoja de ruta: **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
+- La tabla muestra 50 órdenes por página. La descarga CSV respeta el filtro y la página visibles. El tablero excluye facturadas y canceladas. La búsqueda admite placa, cliente, remesa y referencia de compra.
+- Monitoreo agrupa novedades, entregas vencidas, viajes sin reporte y llegadas. Usa Actualizar para consultar cambios.
+- El portal aplica los filtros a los envíos del cliente autenticado. El listado del portal está limitado a 500 órdenes.
+- Para probar el servidor local de demostración usa `npm run dev`. Para comprobar la compilación ejecuta `npm test`, `npm run typecheck` y `npm run build`.
 
-## Capturas
-| | |
-|---|---|
-| ![Tablero](docs/screenshots/01-dashboard.png) | ![Asistente IA](docs/screenshots/07-asistente-ia.png) |
-| ![Órdenes](docs/screenshots/02-tablero.png) | ![Detalle](docs/screenshots/06-detalle.png) |
-| ![Calendario](docs/screenshots/04-calendario.png) | ![Facturación](docs/screenshots/08-facturacion.png) |
-| ![Portal cliente](docs/screenshots/09-portal.png) | ![Detalle portal](docs/screenshots/10-portal-detalle.png) |
+Para validar los cinco perfiles en una demo local, inicia el servidor con `npm run dev -- -H 127.0.0.1 -p 3100` y ejecuta `node scripts/smoke.mjs` en otra terminal.
+
+## Antes de desplegar
+
+Usa una base independiente, sin cuentas demo. Crea .env a partir de .env.example, configura AUTH_SECRET con un valor aleatorio de al menos 32 caracteres y mantén NEXT_PUBLIC_DEMO=0 antes de compilar. Usa HTTPS. Configura los secretos propios de cada integración que habilites. El nombre técnico de la base y la cabecera de firma se conservan para mantener la compatibilidad.
+
+En una copia de la base, revisa el cambio de unicidad del código de orden por empresa. Haz respaldo de la base y los soportes antes de migrar. Para instalar desde cero sin datos de muestra, crea data/, ejecuta npm run db:push y aprovisiona la empresa y sus usuarios por separado. El contenedor requiere los volúmenes data y storage previamente preparados. No ejecuta migraciones ni crea usuarios al arrancar.
+
+La versión se validó con datos simulados. Quedan por comprobar las integraciones externas y la migración sobre datos reales.
+
+[Arquitectura](docs/ARCHITECTURE.md) · [Capturas de la versión anterior](docs/original)

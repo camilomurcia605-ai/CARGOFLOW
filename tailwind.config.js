@@ -1,0 +1,1 @@
+module.exports = {content:["./src/**/*.{ts,tsx}"],theme:{extend:{colors:{brand:{50:"#edfaf7",100:"#cbf4ea",200:"#9fe9d9",300:"#64dbbf",400:"#28c9aa",500:"#0da48c",600:"#007969",700:"#006358",800:"#104d48",900:"#0c2333"}}}}}

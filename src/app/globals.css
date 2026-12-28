@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+body { @apply bg-slate-50 text-slate-900 antialiased; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-brand-600 text-white hover:bg-brand-700 shadow-sm; }
+  .btn-secondary { @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50; }
+  .btn-danger { @apply btn border border-rose-200 bg-white text-rose-700 hover:bg-rose-50; }
+  .btn-ghost { @apply btn text-slate-600 hover:bg-slate-100; }
+  .input { @apply block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100; }
+  .label { @apply mb-1 block text-xs font-medium uppercase tracking-wide text-slate-500; }
+  .card { @apply rounded-xl border border-slate-200 bg-white shadow-sm; }
+  .th { @apply px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-slate-500; }
+  .td { @apply px-3 py-2.5 text-sm; }
+}
+body { background:#f3f6f8; font-family:"Manrope Variable",system-ui,sans-serif; color:#102638 }
+h1,h2,.brand,.metric-number { font-family:"Space Grotesk Variable",system-ui,sans-serif; letter-spacing:-.035em }
+.brand {font-weight:780;font-size:24px;letter-spacing:-1px;white-space:nowrap}
+.brand b {color:#4ee4bf}
+nav a {min-height:43px; color:#c4d5df}
+nav a[aria-current] {background:#174549;color:#71f1d0;box-shadow:inset 3px 0 #4ee4bf}
+.card {border-color:#e0e8ed; box-shadow:0 2px 4px #14394c06;min-width:0}
+.metric {display:flex;flex-direction:column;justify-content:flex-start;gap:4px}
+.metric-number {font-size:clamp(18px,1.7vw,28px);line-height:1.1;font-weight:700;overflow-wrap:anywhere}
+.metric>div:first-child,.th,.label {text-transform:none;font-weight:700;letter-spacing:0;font-size:13px;color:#506478}
+.hero,.login-art {background:radial-gradient(ellipse at 80% 60%,#1a5457,transparent 59%),#0c2333;position:relative;overflow:hidden}
+.hero {color:white;margin-bottom:18px;border-radius:18px;padding:26px 30px}
+.hero .andes {max-height:100%;position:absolute;bottom:0;right:0;width:62%;max-width:650px}
+.login-art .andes {width:calc(100% + 6rem);margin:0 -3rem -3rem}
+.btn,.input {min-height:40px;font-weight:600}
+.btn-primary {box-shadow:0 2px 4px #103b3312}
+:focus-visible {outline:3px solid #23bfa0;outline-offset:3px}
+.td {padding-block:15px}
+.td .text-slate-400 {color:#617488}
+@media(max-width:639px){
+ .hero {padding:20px 20px 88px}
+ .hero .andes {width:85%}
+ .metric {padding:12px}
+ .input {font-size:16px}
+ main {overflow-wrap:anywhere}
+ .metric-number {font-size:clamp(15px,4.45vw,21px)}
+}
